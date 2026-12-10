@@ -1,0 +1,23 @@
+# 3D RECONSTRUCTION REPORT
+
+- **Object:** Industrial Manufacturing Facility with Double-Run Mezzanine, Catwalks & Staircase System
+- **Reference:** `preview.png` (6-view Industrial Facility Blueprint) & `download - 2026-12-07T175104.754 (1).jpeg` (Mezzanine & Catwalk Line Art)
+- **Reconstruction engines:** Engine B — Structural Reconstruction (Parametric Architectural & Steel-Frame Assembly)
+- **Construction method:** Component-separated Z-up solid & tubular beam mesh synthesis with outward CCW winding
+- **Coordinate system:** Z-up (`+X` East, `+Y` North, `+Z` Up)
+- **Dimensions:** 60.40m (Width) × 36.40m (Depth) × 10.33m (Height)
+- **Units:** Meters
+- **Scale accuracy:** Estimated from architectural elevation proportions and standard industrial clearances (3.0m ceiling/passage, 4.2m mezzanine deck)
+- **Components (37 total):**
+  - Facility Shell: `Floor_Slab`, `Wall_South_Front`, `Windows_South`, `Wall_North_Rear`, `Windows_North`, `Wall_West`, `Wall_East`, `Windows_Sides`, `Roof_Trusses`, `Central_Passage_Partitions`
+  - Equipment & Machinery: `Storage_Racks`, `Storage_Crates`, `CNC_Machine_1..4`, `Worktables`, `Gantry_Crane_Rails`, `Gantry_Crane_Bridge`, `Forklift_1..2`
+  - Added Mezzanines (Primary Central-North & Secondary East Bay): `Mezzanine_Catwalk_Run_1..2`, `Mezzanine_Railings_Run_1..2`, `Mezzanine_Crossover_Bridge`, `Mezzanine_Raised_Platform`, `Mezzanine_Staircase` (14 treads + stringers + handrails), `Mezzanine_Upper_Platform` (4.2m deck + X-braced columns)
+- **Vertex count:** 5,456
+- **Face count:** 8,156
+- **Topology:** Validated finite coordinates (`True`), outward CCW face winding, zero degenerate triangles
+- **Manifold status:** Component-separated architectural & structural solids (watertight per box/beam primitive)
+- **Normals:** Computed outward per-face normals
+- **OBJ export:** Verified (`model.obj` written and indexed)
+- **MTL:** Included (`model.mtl` with 13 PBR-style materials)
+- **Preview:** Generated (`preview.png` rendered directly from actual mesh triangles across 6 views)
+- **Remaining uncertainty:** Exact building meter dimensions and internal mezzanine anchor bolt details are inferred from visual proportions rather than CAD dimension callouts.

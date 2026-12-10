@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TYPELESS FATE // Midnight Strike — TypeBlast FPS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- STYLES_PLACEHOLDER -->
+</head>
+<body>
+  <!-- ========== FOUNDATION: TYPELESS FATE 3D START SCREEN ========== -->
+  <div id="start-shell">
+    <div id="webgl-container" aria-label="Interactive 3D TYPELESS FATE Emblem"></div>
+    <div id="hud-grid" class="hud-grid"></div>
+    <div class="scanlines"></div>
+
+    <header class="fixed top-0 inset-x-0 z-20 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4 pointer-events-none">
+      <div class="flex items-center gap-2.5 pointer-events-auto">
+        <span class="w-2 h-2 rounded-full bg-indigo-400 pulse-soft shadow-[0_0_8px_#818cf8]"></span>
+        <span class="font-display text-xs sm:text-sm tracking-[0.22em] text-indigo-200/80 uppercase">SYS.ONLINE // TF-03 <span id="fps-readout" class="ml-2 text-indigo-400 hidden">· 60 FPS</span></span>
+      </div>
+
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button id="btn-audio" type="button" class="hud-btn px-2.5 py-1.5 rounded text-xs font-medium text-indigo-100 flex items-center gap-1.5" title="Toggle Synth Audio">
+          <span id="audio-icon">🔇</span>
+          <span class="hidden sm:inline" id="audio-label">Audio Off</span>
+        </button>
+        <button id="btn-inspect-toggle" type="button" class="hud-btn px-2.5 py-1.5 rounded text-xs font-medium text-indigo-100">
+          3D Inspect
+        </button>
+        <button id="btn-settings" type="button" class="hud-btn px-2.5 py-1.5 rounded text-xs font-medium text-indigo-100">
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <main id="start-overlay" class="fixed inset-x-0 bottom-0 z-20 flex flex-col items-center justify-end pb-6 sm:pb-10 px-4 pointer-events-none transition-all duration-300">
+      <div class="w-full max-w-sm flex flex-col gap-2.5 pointer-events-auto">
+        <button id="btn-press-start" type="button" class="hud-btn hud-btn-primary corner-tick w-full py-3.5 px-6 rounded-sm font-display text-lg sm:text-xl font-bold tracking-[0.24em] text-white uppercase flex items-center justify-center gap-3">
+          <span>Initialize</span>
+          <span class="text-xs font-sans font-normal tracking-widest text-indigo-200/80">[ENTER]</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="btn-continue" type="button" class="hud-btn py-2.5 px-4 rounded-sm font-display text-sm font-semibold tracking-[0.16em] text-indigo-100 uppercase">
+            Continue
+          </button>
+          <button id="btn-modes" type="button" class="hud-btn py-2.5 px-4 rounded-sm font-display text-sm font-semibold tracking-[0.16em] text-indigo-100 uppercase">
+            Operations
+          </button>
+        </div>
+      </div>
+
+      <p class="mt-3 text-[11px] tracking-[0.18em] text-indigo-300/60 uppercase text-center">
+        Drag to Orbit · Scroll to Zoom · Double-Click to Reset
+      </p>
+    </main>
+
+    <section id="inspect-bar" class="fixed inset-x-0 bottom-5 z-20 hidden flex-col items-center px-4 pointer-events-none">
+      <div class="pointer-events-auto bg-[#090b12]/90 border border-indigo-400/30 backdrop-blur-md rounded-md px-3 py-2.5 flex flex-wrap items-center justify-center gap-2 max-w-xl shadow-2xl">
+        <button data-preset="indigo" class="preset-btn hud-btn px-2.5 py-1 rounded text-xs font-medium text-indigo-100 border-indigo-400">Nomad Indigo</button>
+        <button data-preset="titanium" class="preset-btn hud-btn px-2.5 py-1 rounded text-xs font-medium text-indigo-100">Titanium</button>
+        <button data-preset="obsidian" class="preset-btn hud-btn px-2.5 py-1 rounded text-xs font-medium text-emerald-200" title="Obsidian Toon Shader + Mint Outlines">Obsidian</button>
+        <button data-preset="wireframe" class="preset-btn hud-btn px-2.5 py-1 rounded text-xs font-medium text-indigo-100">Wireframe</button>
+        <span class="w-px h-4 bg-indigo-400/20 mx-0.5"></span>
+        <button id="btn-explode" type="button" class="hud-btn px-2.5 py-1 rounded text-xs font-medium text-indigo-100">Explode Relief</button>
+        <button id="btn-box-hl" type="button" class="hud-btn px-2.5 py-1 rounded text-xs font-medium text-emerald-200 border-emerald-400/50 bg-emerald-500/15">Box Highlight</button>
+        <button id="btn-reset-cam" type="button" class="hud-btn px-2.5 py-1 rounded text-xs font-medium text-indigo-100">Reset View</button>
+        <button id="btn-exit-inspect" type="button" class="hud-btn px-2.5 py-1 rounded text-xs font-medium text-rose-200 border-rose-400/30">Back</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== INTEGRATED GAME STAGE: MIDNIGHT STRIKE FPS ========== -->
+  <div id="game-stage" class="hidden">
+<canvas id="game-canvas"></canvas>
+    <div class="dmg-vignette" id="dmg-vignette"></div>
+    <div id="fade-curtain" style="position:fixed; inset:0; background:#030508; opacity:0; pointer-events:none; z-index:45; transition:opacity 0.22s ease;"></div>
+
+    <div class="crosshair" id="crosshair">
+        <div class="ch-line ch-t"></div>
+        <div class="ch-line ch-b"></div>
+        <div class="ch-line ch-l"></div>
+        <div class="ch-line ch-r"></div>
+        <div class="ch-dot"></div>
+    </div>
+    <div class="hitmarker" id="hitmarker"></div>
+
+    <div class="hud-top">
+        <div class="hud-box">
+            <div style="font-size:0.65rem; color:#94a3b8; letter-spacing:0.08rem;">WAVE <span id="ui-wave" class="mono" style="color:var(--teal); font-weight:700;">1</span> · HOSTILES <span id="ui-left" class="mono" style="color:var(--amber); font-weight:700;">3</span></div>
+            <div style="font-size:0.78rem; margin-top:0.2rem;" class="mono">SCORE: <span id="ui-score" style="color:#fff;">0</span></div>
+            <div style="font-size:0.62rem; margin-top:0.22rem; color:#94a3b8; letter-spacing:0.07rem;">ZONE: <span id="ui-zone" class="mono" style="color:#4ef5b8; font-weight:600;">CENTRAL PASSAGE</span></div>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:flex-start;">
+          <canvas id="tactical-radar" width="112" height="72" style="background:rgba(8,13,20,0.86); border:1px solid rgba(79,209,197,0.35); border-radius:4px; pointer-events:none;"></canvas>
+          <div class="hud-box" style="display:flex; gap:0.4rem; align-items:center;">
+            <button class="btn" id="btn-npc-mode">NPCs: Guard Patrol</button>
+            <button class="btn" id="btn-fire-mode" title="Toggle Full Auto / Semi (B)">Fire: FULL AUTO</button>
+            <button class="btn" id="btn-mute">Audio: ON</button>
+            <button class="btn" id="btn-pause">Pause</button>
+          </div>
+        </div>
+    </div>
+
+    <div class="kill-feed" id="kill-feed"></div>
+    <div id="interact-prompt" style="position:fixed; bottom:96px; left:50%; transform:translateX(-50%); z-index:25; display:none; pointer-events:none; background:rgba(8,13,20,0.9); border:1px solid rgba(78,245,184,0.55); padding:0.45rem 0.9rem; border-radius:4px; font-size:0.75rem; letter-spacing:0.08rem; color:#4ef5b8; text-transform:uppercase; box-shadow:0 0 18px rgba(78,245,184,0.2);">[E] INTERACT</div>
+
+    <div class="hud-bottom">
+        <div class="hud-box">
+            <div class="mono" style="font-size:0.72rem;">ARMOR <span id="ui-hp" style="color:var(--teal);">100</span></div>
+            <div class="bar-wrap"><div class="bar-fill" id="ui-hp-bar" style="width:100%;"></div></div>
+        </div>
+        <div class="hud-box" style="text-align:right;">
+            <div style="font-size:0.62rem; color:var(--teal); letter-spacing:0.08rem;">TYPEBLAST · <span id="ui-firemode">FULL AUTO</span></div>
+            <div class="mono" style="font-size:1.25rem; font-weight:700;" id="ui-ammo">30 <span style="font-size:0.75rem; color:#64748b;">/ ∞</span></div>
+        </div>
+    </div>
+
+    <div class="touch-controls">
+        <div class="touch-pad">
+            <div></div><button class="t-btn" data-hold="KeyW">W</button><div></div>
+            <button class="t-btn" data-hold="KeyA">A</button><button class="t-btn" data-hold="KeyS">S</button><button class="t-btn" data-hold="KeyD">D</button>
+        </div>
+        <div style="display:flex; gap:0.4rem; align-items:flex-end; pointer-events:auto;">
+            <button class="t-btn" id="t-ads" style="width:52px;">ADS</button>
+            <button class="t-btn" id="t-jump" style="width:54px; border-color:#9fa6ff; color:#e0e7ff;">JUMP</button>
+            <button class="t-btn" id="t-use" style="width:52px; border-color:#4ef5b8; color:#4ef5b8;">USE</button>
+            <button class="t-btn" id="t-rel" style="width:52px;">RLD</button>
+            <button class="t-btn" id="t-fire" style="width:62px; height:62px; border-color:var(--teal); color:var(--teal);">FIRE</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <h1 id="ov-title">MIDNIGHT STRIKE</h1>
+            <p id="ov-desc">Explore the <strong>CNC Industrial Facility</strong> (Storage Racks, CNC Machine Cells, Conveyor Bays, Overhead Gantry Crane &amp; Central Passage) and eliminate Mannequin NPC Soldiers.<br><br><strong>Mouse / Arrows</strong> Look · <strong>WASD</strong> Move · <strong>Shift</strong> Sprint · <strong>Space</strong> Jump · <strong>E</strong> Use Terminal · <strong>FIRE Button / F</strong> Fire · <strong>Double-Tap / Right-Click / V</strong> ADS · <strong>R</strong> Reload</p>
+            <button class="btn btn-primary" id="btn-start" style="padding:0.65rem 1.5rem; font-size:0.82rem;">Deploy Into Arena</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- ========== SHARED MODALS & NOTIFICATIONS ========== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div id="modal-card" class="w-full max-w-md bg-[#0a0d15] border border-indigo-400/35 rounded-md shadow-[0_0_50px_rgba(99,102,241,0.22)] p-5 text-indigo-50 relative">
+      <div class="flex items-center justify-between pb-3 border-b border-indigo-400/20">
+        <h2 id="modal-title" class="font-display text-lg font-bold tracking-[0.18em] uppercase text-indigo-200">Select Operation</h2>
+        <button id="btn-close-modal" type="button" class="text-indigo-300/70 hover:text-white text-sm px-2 py-0.5">✕</button>
+      </div>
+      <div id="modal-body" class="mt-4 space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-[#0d111d]/95 border border-indigo-400/50 text-indigo-100 px-4 py-2 rounded text-xs tracking-wider uppercase shadow-lg"></div>
+  <div id="target-lock-hud" class="fixed top-16 right-4 sm:right-6 z-20 hidden pointer-events-none bg-[#080b12]/85 border border-emerald-400/45 px-3 py-1.5 rounded-sm font-display text-xs tracking-[0.16em] text-emerald-300 uppercase shadow-[0_0_16px_rgba(78,245,184,0.2)]"></div>
+
+  <!-- SCRIPTS_PLACEHOLDER -->
+</body>
+</html>

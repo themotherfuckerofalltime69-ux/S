@@ -1,0 +1,94 @@
+{
+  "object_type": "stellar_thermal_reflex_optic_sight",
+  "coordinate_system": "Z-up",
+  "units": "meters",
+  "total_vertices": 366,
+  "total_faces": 624,
+  "dimensions_xyz_m": [
+    0.063,
+    0.086,
+    0.066
+  ],
+  "finite_coordinates_verified": true,
+  "components": [
+    {
+      "name": "Sight_Rail_Mount",
+      "materials": [
+        "Sight_Anodized_Black",
+        "Sight_Control_Dial"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "Sight_Clamp_Knob",
+      "materials": [
+        "Sight_Control_Dial"
+      ],
+      "face_count": 52
+    },
+    {
+      "name": "Sight_Lower_Housing",
+      "materials": [
+        "Sight_Matte_Polymer"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "Sight_Side_Panels",
+      "materials": [
+        "Sight_Anodized_Black"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "Sight_Upper_Hood",
+      "materials": [
+        "Sight_Anodized_Black"
+      ],
+      "face_count": 36
+    },
+    {
+      "name": "Sight_Upper_Hood_Ribs",
+      "materials": [
+        "Sight_Control_Dial"
+      ],
+      "face_count": 120
+    },
+    {
+      "name": "Sight_Control_Dial",
+      "materials": [
+        "Sight_Control_Dial",
+        "Sight_Anodized_Black"
+      ],
+      "face_count": 228
+    },
+    {
+      "name": "Sight_Top_Adjuster",
+      "materials": [
+        "Sight_Control_Dial"
+      ],
+      "face_count": 68
+    },
+    {
+      "name": "Sight_Front_Lens",
+      "materials": [
+        "Sight_Lens_Coated"
+      ],
+      "face_count": 12
+    },
+    {
+      "name": "Sight_Rear_Optic_Screen",
+      "materials": [
+        "Sight_Lens_Coated"
+      ],
+      "face_count": 12
+    },
+    {
+      "name": "Sight_Reticle",
+      "materials": [
+        "Sight_Reticle_Green"
+      ],
+      "face_count": 24
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "object_type": "industrial_manufacturing_facility_with_mezzanines",
+  "coordinate_system": "Z-up",
+  "units": "meters",
+  "total_vertices": 5456,
+  "total_faces": 8156,
+  "bounding_box": {
+    "min": [
+      -30.2,
+      -18.2,
+      -0.3
+    ],
+    "max": [
+      30.2,
+      18.2,
+      10.025
+    ],
+    "dimensions_xyz": [
+      60.4,
+      36.4,
+      10.325000000000001
+    ]
+  },
+  "finite_coordinates_verified": true,
+  "components": [
+    {
+      "name": "Floor_Slab",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Concrete_Floor"
+      ],
+      "face_count": 12
+    },
+    {
+      "name": "Wall_South_Front",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Wall_Concrete",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 60
+    },
+    {
+      "name": "Windows_South",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Glass_Window",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 384
+    },
+    {
+      "name": "Wall_North_Rear",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Wall_Concrete",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 48
+    },
+    {
+      "name": "Windows_North",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Glass_Window",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 372
+    },
+    {
+      "name": "Wall_West",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Wall_Concrete",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 48
+    },
+    {
+      "name": "Windows_Sides",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Glass_Window"
+      ],
+      "face_count": 48
+    },
+    {
+      "name": "Wall_East",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Wall_Concrete",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 48
+    },
+    {
+      "name": "Roof_Trusses",
+      "category": "structural",
+      "source": "observed",
+      "materials": [
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 72
+    },
+    {
+      "name": "Central_Passage_Partitions",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Wall_Concrete"
+      ],
+      "face_count": 96
+    },
+    {
+      "name": "Storage_Racks",
+      "category": "equipment",
+      "source": "observed",
+      "materials": [
+        "Steel_Structural"
+      ],
+      "face_count": 48
+    },
+    {
+      "name": "Storage_Crates",
+      "category": "equipment",
+      "source": "observed",
+      "materials": [
+        "Crate_Tan"
+      ],
+      "face_count": 192
+    },
+    {
+      "name": "CNC_Machine_1",
+      "category": "machinery",
+      "source": "observed",
+      "materials": [
+        "CNC_Blue_Slate",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "CNC_Machine_2",
+      "category": "machinery",
+      "source": "observed",
+      "materials": [
+        "CNC_Blue_Slate",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "CNC_Machine_3",
+      "category": "machinery",
+      "source": "observed",
+      "materials": [
+        "CNC_Blue_Slate",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "CNC_Machine_4",
+      "category": "machinery",
+      "source": "observed",
+      "materials": [
+        "CNC_Blue_Slate",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "Worktables",
+      "category": "equipment",
+      "source": "observed",
+      "materials": [
+        "Crate_Tan"
+      ],
+      "face_count": 72
+    },
+    {
+      "name": "Gantry_Crane_Rails",
+      "category": "machinery",
+      "source": "observed",
+      "materials": [
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "Gantry_Crane_Bridge",
+      "category": "machinery",
+      "source": "observed",
+      "materials": [
+        "Safety_Yellow",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 36
+    },
+    {
+      "name": "Forklift_1",
+      "category": "vehicle",
+      "source": "observed",
+      "materials": [
+        "Safety_Yellow",
+        "Wall_Dark_Trim",
+        "Steel_Structural"
+      ],
+      "face_count": 36
+    },
+    {
+      "name": "Forklift_2",
+      "category": "vehicle",
+      "source": "observed",
+      "materials": [
+        "Safety_Yellow",
+        "Wall_Dark_Trim",
+        "Steel_Structural"
+      ],
+      "face_count": 36
+    },
+    {
+      "name": "Mezzanine_Catwalk_Run_1",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Grating",
+        "Steel_Structural"
+      ],
+      "face_count": 432
+    },
+    {
+      "name": "Mezzanine_Railings_Run_1",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Rail"
+      ],
+      "face_count": 648
+    },
+    {
+      "name": "Mezzanine_Catwalk_Run_2",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Grating",
+        "Steel_Structural"
+      ],
+      "face_count": 432
+    },
+    {
+      "name": "Mezzanine_Railings_Run_2",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Rail"
+      ],
+      "face_count": 648
+    },
+    {
+      "name": "Mezzanine_Crossover_Bridge",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Grating"
+      ],
+      "face_count": 24
+    },
+    {
+      "name": "Mezzanine_Raised_Platform",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Grating",
+        "Steel_Structural",
+        "Mezzanine_Rail"
+      ],
+      "face_count": 408
+    },
+    {
+      "name": "Mezzanine_Staircase",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Grating",
+        "Steel_Structural",
+        "Mezzanine_Rail"
+      ],
+      "face_count": 720
+    },
+    {
+      "name": "Mezzanine_Upper_Platform",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Mezzanine_Grating",
+        "Steel_Structural",
+        "Mezzanine_Rail"
+      ],
+      "face_count": 504
+    },
+    {
+      "name": "Roof_Purlins",
+      "category": "structural",
+      "source": "observed",
+      "materials": [
+        "Steel_Structural"
+      ],
+      "face_count": 132
+    },
+    {
+      "name": "HVAC_Ductwork",
+      "category": "mep",
+      "source": "observed",
+      "materials": [
+        "Conduit_Pipe",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 240
+    },
+    {
+      "name": "Ceiling_Light_Fixtures",
+      "category": "mep",
+      "source": "observed",
+      "materials": [
+        "Steel_Structural",
+        "Light_Emissive"
+      ],
+      "face_count": 864
+    },
+    {
+      "name": "Conduit_Piping",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Conduit_Pipe"
+      ],
+      "face_count": 84
+    },
+    {
+      "name": "Electrical_Cabinets",
+      "category": "mep",
+      "source": "observed",
+      "materials": [
+        "Door_Steel",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 72
+    },
+    {
+      "name": "Wall_Hooks",
+      "category": "mep",
+      "source": "observed",
+      "materials": [
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 156
+    },
+    {
+      "name": "Bay_Door_Portals",
+      "category": "architectural",
+      "source": "observed",
+      "materials": [
+        "Steel_Structural",
+        "Wall_Dark_Trim"
+      ],
+      "face_count": 72
+    },
+    {
+      "name": "Double_Leaf_Bay_Doors",
+      "category": "mezzanine",
+      "source": "observed",
+      "materials": [
+        "Door_Steel",
+        "Wall_Dark_Trim",
+        "Glass_Window"
+      ],
+      "face_count": 992
+    }
+  ]
+}
